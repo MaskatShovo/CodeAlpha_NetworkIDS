@@ -1,0 +1,6 @@
+# Explicit harmless marker verifies the lab pipeline; it is not a malware signature.
+alert udp any any -> $HOME_NET 9999 (msg:"LAB explicit test marker"; content:"CODEALPHA_IDS_TEST"; startswith; sid:1000001; rev:1;)
+# Repeated echo requests may indicate probing; legitimate diagnostics can also match.
+alert icmp any any -> $HOME_NET any (msg:"LAB repeated ICMP echo requests"; itype:8; threshold:type threshold, track by_src, count 5, seconds 10; sid:1000002; rev:1;)
+# Counts SYNs, not distinct destination ports; call this a burst, not a proven scan.
+alert tcp any any -> $HOME_NET any (msg:"LAB TCP SYN burst - investigate probing"; flags:S; threshold:type threshold, track by_src, count 5, seconds 10; sid:1000003; rev:1;)

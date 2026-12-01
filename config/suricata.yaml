@@ -1,0 +1,46 @@
+%YAML 1.1
+---
+# Small isolated-lab configuration; not a production detection policy.
+suricata-version: "8.0"
+vars:
+  address-groups:
+    HOME_NET: "[192.0.2.0/24,127.0.0.0/8]"
+    EXTERNAL_NET: "any"
+default-log-dir: output
+stats:
+  enabled: yes
+  interval: 1
+pcap:
+  - interface: default
+    promisc: no
+    checksum-checks: auto
+pcap-file:
+  checksum-checks: auto
+  delay: 1
+  poll-interval: 1
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - stats:
+            totals: yes
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: yes
+stream:
+  memcap: 32mb
+  checksum-validation: yes
+  reassembly:
+    memcap: 64mb
+detect:
+  profile: low
+  sgh-mpm-context: auto
+threading:
+  stack-size: 1mb
+  set-cpu-affinity: no
+  detect-thread-ratio: 1.0
